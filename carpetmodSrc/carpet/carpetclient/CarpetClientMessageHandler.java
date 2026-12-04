@@ -26,6 +26,7 @@ public class CarpetClientMessageHandler {
     public static final int PISTON_UPDATES = 6;
     public static final int RANDOMTICK_DISPLAY = 7;
     public static final int CUSTOM_RECIPES = 8;
+    public static final int CENTER_MARKERS = 9; //AqCM
 
     private static final int NET_VERSION = 1;
 
@@ -108,6 +109,15 @@ public class CarpetClientMessageHandler {
     public static void sendNBTBoundingboxData(EntityPlayerMP sender, NBTTagCompound compound) {
         PacketBuffer data = new PacketBuffer(Unpooled.buffer());
         data.writeInt(CarpetClientMessageHandler.BOUNDINGBOX_MARKERS);
+
+        data.writeCompoundTag(compound);
+
+        CarpetClientServer.sender(data, sender);
+    }
+
+    public static void sendCenterMarkers(EntityPlayerMP sender, NBTTagCompound compound) { //AqCM
+        PacketBuffer data = new PacketBuffer(Unpooled.buffer());
+        data.writeInt(CENTER_MARKERS);
 
         data.writeCompoundTag(compound);
 
