@@ -27,7 +27,8 @@ public class EntityBrainMemoryUnfreedFixHelper
         {
             if (entry.action != null)
             {
-                entry.action.resetTask();
+                // vanilla resetTask() NPEs on tasks that never started (e.g. EntityAIMoveIndoors.doorInfo) //AqCM
+                try { entry.action.resetTask(); } catch (NullPointerException ignored) {}
             }
         }
     }
