@@ -1404,7 +1404,7 @@ public class CarpetSettings {
     @Rule(desc = "Wet sponge absorb lava", category = {AQUARIUM, FEATURE, EXPERIMENTAL})
     public static boolean wetSpongeAbsorbLava = false;
 
-    @Rule(desc = "Enables /center command to calculate the center of a perimeter by taking 2 corners (X1,Z1 X2,Z2).", category = {AQUARIUM, COMMANDS})
+    @Rule(desc = "Enables /center command to calculate the center of the smallest circle enclosing 2 to 4 points (X1 Z1 X2 Z2 [X3 Z3] [X4 Z4]), rendered in carpet client.", category = {AQUARIUM, COMMANDS})
     public static boolean commandCenter = false;
 
     @Rule(desc = "Allow creative players to open a container even if the container is blocked. e.g. for shulker box", category = {AQUARIUM, CREATIVE, STORAGE})
