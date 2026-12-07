@@ -20,6 +20,7 @@ import narcolepticfrog.rsmm.server.RSMMServer;
 import carpet.carpetclient.CarpetClientServer;
 
 import carpet.helpers.ShadowItems;
+import carpet.helpers.EntityTracker; //AqCM
 import carpet.helpers.TickSpeed;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -155,6 +156,7 @@ public class CarpetServer // static for now - easier to handle all around the co
         WorldEditBridge.onStartTick();
         PUBSUB.update(server.getTickCounter());
         itemTracker.tick(); //AqCM
+        EntityTracker.tick(server); //AqCM, not rule gated: it clears labels when the rule is turned off
         if (server.getTickCounter() % 1000 == 0) ShadowItems.cleanUp(); //AqCM
     }
     public static void playerConnected(EntityPlayerMP player)
@@ -167,6 +169,7 @@ public class CarpetServer // static for now - easier to handle all around the co
     {
         pluginChannels.onPlayerDisconnected(player);
         LoggerRegistry.playerDisconnected(player);
+        EntityTracker.playerDisconnected(player); //AqCM
     }
     
     public static Random setRandomSeed(int p_72843_1_, int p_72843_2_, int p_72843_3_)
