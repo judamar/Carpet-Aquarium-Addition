@@ -32,7 +32,7 @@ public abstract class CommandCarpetBase extends CommandBase
         }
         else
         {
-            for (ITextComponent t: texts) notifyCommandListener(sender, this, t.getUnformattedText());
+            for (ITextComponent t: texts) notifyCommandListener(sender, this, "%s", t.getUnformattedText()); //AqCM text may contain %
         }
     }
     public boolean command_enabled(String command_name, ICommandSender sender)
