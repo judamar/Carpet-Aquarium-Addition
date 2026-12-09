@@ -52,6 +52,7 @@ public class LoggerRegistry
     public static boolean __normalCameraVision;
     public static boolean __population;
     public static boolean __entityTask;
+    public static boolean __liquidPocket; //AqCM
 
     public static void initLoggers(MinecraftServer server)
     {
@@ -67,7 +68,7 @@ public class LoggerRegistry
         registerLogger("items",new Logger(server, "items", "brief", new String[]{"brief", "full"}, LogHandler.CHAT));
         registerLogger("rng", new Logger(server, "rng", null, null, LogHandler.CHAT));
         registerLogger("explosions", new Logger(server, "explosions", "compact", new String[]{"brief", "full", "compact"}, LogHandler.CHAT));
-        registerLogger("liquidPocket", new Logger(server, "liquidPocket", null, null, LogHandler.HUD));
+        registerLogger("liquidPocket", new LiquidPocketLogger(server)); //AqCM
         registerLogger("population", new LoggerWithFreeOptions(server, "population", LogHandler.CHAT));
 //        registerLogger("village", new LoggerWithFreeOptions(server, "village", LogHandler.CHAT));
         registerLogger("entityTask", new LoggerWithFreeOptions(server, "entityTask", LogHandler.CHAT));
