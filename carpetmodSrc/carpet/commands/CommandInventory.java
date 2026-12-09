@@ -1,5 +1,6 @@
 package carpet.commands;
 
+import carpet.CarpetSettings;
 import carpet.helpers.InventoryCustom;
 import carpet.helpers.InventoryCustom.InventoryChangedListener;
 import carpet.helpers.InventoryCustom.InventoryClosedListener;
@@ -8,24 +9,34 @@ import com.mojang.authlib.GameProfile;
 import net.minecraft.command.CommandException;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.command.WrongUsageException;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.scoreboard.Scoreboard;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.management.PlayerInteractionManager;
+import net.minecraft.util.datafix.DataFixer;
+import net.minecraft.util.datafix.DataFixesManager;
+import net.minecraft.util.datafix.FixTypes;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
 
 import javax.annotation.Nullable;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.List;
 
 public class CommandInventory extends CommandCarpetBase {
+
+    private static final DataFixer DATA_FIXER = DataFixesManager.createFixer();
 
     @Override
     public String getName() {
@@ -212,7 +223,18 @@ public class CommandInventory extends CommandCarpetBase {
 
     public NBTTagCompound getOfflinePlayerData(MinecraftServer server, String offlinePlayerName) {
         GameProfile gameProfile = server.getPlayerProfileCache().getGameProfileForUsername(offlinePlayerName);
-        return (gameProfile != null) ? server.getPlayerList().readPlayerDataFromFile(new EntityPlayerMP(server, server.getWorld(0), gameProfile, new PlayerInteractionManager(server.getWorld(0)))) : null;
+        if (gameProfile == null) return null;
+        // Read the file directly: constructing an EntityPlayerMP steals the advancements of an online player //AqCM
+        String uuid = (CarpetSettings.useOfflineUUIDForPlayerData ?
+                EntityPlayer.getOfflineUUID(gameProfile.getName()) : gameProfile.getId()).toString();
+        File file = new File(server.getWorld(0).getSaveHandler().getWorldDirectory(), "playerdata/" + uuid + ".dat");
+        if (!file.isFile()) return null;
+        try (InputStream in = new FileInputStream(file)) {
+            return DATA_FIXER.process(FixTypes.PLAYER, CompressedStreamTools.readCompressed(in));
+        }
+        catch (IOException e) {
+            return null;
+        }
     }
 
     public boolean isPlayerOnline(MinecraftServer server, String playerName) {
@@ -227,18 +249,9 @@ public class CommandInventory extends CommandCarpetBase {
         }
         else if (args.length == 2) {
             List<String> userNames = getListOfStringsMatchingLastWord(args, server.getPlayerProfileCache().getUsernames());
-            Iterator<String> validUsernameIterator = userNames.iterator();
             Scoreboard scoreboard = server.getWorld(0).getScoreboard();
-
-            while (validUsernameIterator.hasNext()) {
-                String currentName = validUsernameIterator.next();
-                if (getOfflinePlayerData(server, currentName) == null) {
-                    validUsernameIterator.remove();
-                }
-                if (scoreboard.getPlayersTeam(currentName)!=null && scoreboard.getPlayersTeam(currentName).getName().equals("Bots")) {
-                    validUsernameIterator.remove();
-                }
-            }
+            userNames.removeIf(name -> getOfflinePlayerData(server, name) == null
+                    || scoreboard.getPlayersTeam(name) != null && scoreboard.getPlayersTeam(name).getName().equals("Bots"));
             return userNames;
         }
 
