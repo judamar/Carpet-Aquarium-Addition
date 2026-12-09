@@ -111,8 +111,7 @@ public class HopperCounter
         String time = seconds >= 3600
                 ? String.format("%dh %dm", seconds / 3600, seconds % 3600 / 60)
                 : String.format("%dm %ds", seconds / 60, seconds % 60);
-        // Messenger color codes, indexed by dye metadata
-        String style = this == all ? "w" : String.valueOf("wdmcylmfgqptnerf".charAt(color.getMetadata()));
+        String style = this == all ? "w" : String.valueOf(ItemWithMeta.DYE_STYLES.charAt(color.getMetadata()));
         list.add(Messenger.m(null,
                 style + "b " + name,
                 "w  \u00b7 " + time + (realTime ? " (real time)" : "") + " \u00b7 ",
@@ -123,7 +122,7 @@ public class HopperCounter
                 .sorted((a, b) -> Long.compare(b.getLongValue(), a.getLongValue()))
                 .forEach(e -> list.add(Messenger.m(null,
                         "l  " + String.format("%.1f/h", e.getLongValue() * (20.0 * 60.0 * 60.0) / ticks),
-                        "w   " + e.getKey().getDisplayName(),
+                        e.getKey().getStyle(server.getWorld(0)) + "   " + e.getKey().getDisplayName(),
                         "g   " + e.getLongValue() + String.format(" (%.0f%%)", e.getLongValue() * 100.0 / total))));
         return list;
     }
