@@ -28,6 +28,11 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
 
 public class CommandEntityTask extends CommandCarpetBase {
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 2; //AqCM
+    }
+
     private static final JavaVersionUtil.FieldAccessor<AtomicLong> SEED_ACCESSOR =
         JavaVersionUtil.objectFieldAccessor(Random.class, "seed", AtomicLong.class);
 

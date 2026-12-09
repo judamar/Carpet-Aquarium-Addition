@@ -20,6 +20,11 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class CommandCluster_old extends CommandCarpetBase {
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 2; //AqCM
+    }
+
     private final ClusterHelper_old clusterHelper = new ClusterHelper_old();
 
     @Override

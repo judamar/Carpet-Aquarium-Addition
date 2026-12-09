@@ -21,6 +21,11 @@ import java.util.List;
 import java.util.concurrent.Executors;
 
 public class CommandCluster extends CommandCarpetBase {
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 2; //AqCM
+    }
+
     private ClusterHelper clusterHelper = new ClusterHelper();
 
     @Override
