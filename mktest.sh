@@ -44,7 +44,7 @@ while [ $# -gt 0 ]; do
     esac
 done
 
-carpet_name="VasCM_latest.jar"
+carpet_name="AqCM_latest.jar"
 echo "Cleaning previous installations ..."
 rm -rf "build/tmp/fullRelease/*"
 mkdir -p "build/tmp/fullRelease"
