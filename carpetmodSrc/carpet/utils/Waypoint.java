@@ -32,8 +32,16 @@ public class Waypoint implements Comparable<Waypoint> {
     public final double yaw;
     public final double pitch;
     public final @Nullable String creator;
+    public final double rangeX; //AqCM zone around the waypoint, 0 means no zone
+    public final double rangeZ; //AqCM -1 makes it a circle of radius rangeX
 
     public Waypoint(WorldServer world, String name, @Nullable String creator, double x, double y, double z, double yaw, double pitch) {
+        this(world, name, creator, x, y, z, yaw, pitch, 0, 0);
+    }
+
+    public Waypoint(WorldServer world, String name, @Nullable String creator, double x, double y, double z, double yaw, double pitch, double rangeX, double rangeZ) {
+        this.rangeX = rangeX; //AqCM
+        this.rangeZ = rangeZ;
         this.world = world;
         this.creator = creator;
         this.name = name;
@@ -50,6 +58,17 @@ public class Waypoint implements Comparable<Waypoint> {
 
     public String getFullName() {
         return getDimension().getName() + ":" + name;
+    }
+
+    //AqCM zone check from Kahzerx's CarpetLastHope (LGPL-3.0). Square when rangeX == rangeZ, rectangle when
+    // they differ, circle when rangeZ is -1. Also checks the dimension, which the original did not.
+    public boolean inRange(EntityPlayerMP player) {
+        if (player.world != this.world || rangeX <= 0) return false;
+        double dx = Math.abs(player.posX - x);
+        double dz = Math.abs(player.posZ - z);
+        if (rangeZ == -1) return dx * dx + dz * dz <= rangeX * rangeX;
+        double halfZ = rangeZ == 0 ? rangeX : rangeZ;
+        return dx < rangeX / 2 && dz < halfZ / 2;
     }
 
     @Override
@@ -212,6 +231,8 @@ public class Waypoint implements Comparable<Waypoint> {
                 out.name("yaw").value(w.yaw);
                 out.name("pitch").value(w.pitch);
                 out.name("creator").value(w.creator);
+                out.name("rangeX").value(w.rangeX); //AqCM
+                out.name("rangeZ").value(w.rangeZ);
                 out.endObject();
             }
             out.endObject();
@@ -230,6 +251,8 @@ public class Waypoint implements Comparable<Waypoint> {
                 Double z = null;
                 double yaw = 0;
                 double pitch = 0;
+                double rangeX = 0; //AqCM
+                double rangeZ = 0;
                 in.beginObject();
                 while (in.hasNext()) {
                     switch (in.nextName()) {
@@ -261,11 +284,19 @@ public class Waypoint implements Comparable<Waypoint> {
                             creator = in.nextString();
                             break;
                         }
+                        case "rangeX": { //AqCM
+                            rangeX = in.nextDouble();
+                            break;
+                        }
+                        case "rangeZ": {
+                            rangeZ = in.nextDouble();
+                            break;
+                        }
                     }
                 }
                 in.endObject();
                 if (x != null && y != null && z != null) {
-                    waypoints.add(new Waypoint(world, name, creator, x, y, z, yaw, pitch));
+                    waypoints.add(new Waypoint(world, name, creator, x, y, z, yaw, pitch, rangeX, rangeZ)); //AqCM
                 }
             }
             in.endObject();

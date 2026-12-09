@@ -20,6 +20,7 @@ public class CarpetCommands {
         handler.registerCommand(new CommandCluster());
         handler.registerCommand(new CommandCluster_old());
         handler.registerCommand(new CommandColon());
+        handler.registerCommand(new CommandLocation()); //AqCM
         handler.registerCommand(new CommandCounter());
         handler.registerCommand(new CommandDebugCarpet());
         handler.registerCommand(new CommandDebuglogger());

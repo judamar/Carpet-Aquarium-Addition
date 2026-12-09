@@ -26,7 +26,7 @@ import java.util.stream.Stream;
 
 public class CommandWaypoint extends CommandCarpetBase {
     public static final String USAGE = "/waypoint <add|remove|list> ...";
-    public static final String USAGE_ADD = "/waypoint add <name> [x y z] [dimension] [yaw pitch]";
+    public static final String USAGE_ADD = "/waypoint add <name> [x y z] [dimension] [yaw pitch] [size]"; //AqCM size: 100 square, 100/50 rectangle, 100/-1 circle of radius 100
     public static final String USAGE_LIST = "/waypoint list [<dimension>|<user>|all] [page]";
     public static final String USAGE_REMOVE = "/waypoint remove <waypoint>";
 
@@ -100,6 +100,8 @@ public class CommandWaypoint extends CommandCarpetBase {
             yaw = senderEntity.rotationYaw;
             pitch = senderEntity.rotationPitch;
         }
+        double rangeX = 0; //AqCM
+        double rangeZ = 0;
         if (args.length > 2) {
             if (args.length < 5) throw new WrongUsageException(USAGE_ADD);
             x = parseCoordinate(x, args[2], true).getResult();
@@ -109,14 +111,24 @@ public class CommandWaypoint extends CommandCarpetBase {
                 if (!validDimension) {
                     throw new CommandException("Invalid dimension");
                 }
-                if (args.length > 6) {
-                    if (args.length < 8) throw new WrongUsageException(USAGE_ADD);
+                if (args.length == 7 || args.length == 9) { //AqCM size is last, with or without yaw and pitch
+                    String[] size = args[args.length - 1].split("/");
+                    try {
+                        if (size.length > 2) throw new NumberFormatException();
+                        rangeX = Double.parseDouble(size[0]);
+                        rangeZ = size.length == 2 ? Double.parseDouble(size[1]) : rangeX;
+                    } catch (NumberFormatException e) {
+                        throw new WrongUsageException(USAGE_ADD);
+                    }
+                    if (rangeX <= 0 || (rangeZ <= 0 && rangeZ != -1)) throw new WrongUsageException(USAGE_ADD);
+                }
+                if (args.length > 7) {
                     yaw = parseCoordinate(yaw, args[6], false).getResult();
                     pitch = parseCoordinate(pitch, args[7], false).getResult();
                 }
             }
         }
-        Waypoint w = new Waypoint(dimension, name, sender.getName(), x, y, z, yaw, pitch);
+        Waypoint w = new Waypoint(dimension, name, sender.getName(), x, y, z, yaw, pitch, rangeX, rangeZ); //AqCM
         dimension.waypoints.put(name, w);
         Messenger.m(sender, "w Waypoint ", "w " + w.getDimension().getName(), "g :", "y " + w.name + " ", Messenger.tp("c", w), "w  added");
     }
