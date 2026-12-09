@@ -123,8 +123,7 @@ public class HopperCounter
                 .sorted((a, b) -> Long.compare(b.getLongValue(), a.getLongValue()))
                 .forEach(e -> list.add(Messenger.m(null,
                         "l  " + String.format("%.1f/h", e.getLongValue() * (20.0 * 60.0 * 60.0) / ticks),
-                        // the counter drops NBT, so every potion would read as "Uncraftable"
-                        "w   " + e.getKey().getDisplayName().replace("Uncraftable ", ""),
+                        "w   " + e.getKey().getDisplayName(),
                         "g   " + e.getLongValue() + String.format(" (%.0f%%)", e.getLongValue() * 100.0 / total))));
         return list;
     }
