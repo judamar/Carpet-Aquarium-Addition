@@ -116,6 +116,17 @@ public class CarpetClientMessageHandler {
         CarpetClientServer.sender(data, sender);
     }
 
+    public static final int LIQUID_POCKETS = 11; //AqCM
+
+    public static void sendLiquidPockets(EntityPlayerMP sender, NBTTagCompound compound) { //AqCM
+        PacketBuffer data = new PacketBuffer(Unpooled.buffer());
+        data.writeInt(LIQUID_POCKETS);
+
+        data.writeCompoundTag(compound);
+
+        CarpetClientServer.sender(data, sender);
+    }
+
     public static void sendCenterMarkers(EntityPlayerMP sender, NBTTagCompound compound) { //AqCM
         PacketBuffer data = new PacketBuffer(Unpooled.buffer());
         data.writeInt(CENTER_MARKERS);
