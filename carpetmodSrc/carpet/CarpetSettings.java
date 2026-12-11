@@ -228,6 +228,9 @@ public class CarpetSettings {
         return true;
     }
 
+    @Rule(desc = "Right clicking a bed sets your respawn point right away, even during the day", category = {AQUARIUM, SURVIVAL})
+    public static boolean bedSetsRespawn = false; //AqCM
+
     @Rule(desc = "The percentage of required sleeping players to skip the night", category = EXPERIMENTAL, options = {"0", "10", "50", "100"}, validator = "validateSleepingPercentage", extra = {
             "Use values from 0 to 100, 100 for default (all players needed)"
     })
