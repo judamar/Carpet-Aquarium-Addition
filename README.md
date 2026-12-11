@@ -2,9 +2,20 @@
 
 A Carpet Mod fork for **Minecraft 1.12.2 servers**, based on Void's [Carpet Vastech Addition](https://github.com/Void-Skeleton/Carpet-Vastech-Addition) (VasCM), which is based on [gnembon's Carpet Mod](https://github.com/gnembon/carpetmod112).
 
-On top of Carpet and VasCM it adds technical commands, rules and loggers, for example `/stx`, `/center`, `/etrack`, `/spawnlog`, `/gateway`, `/location`, shadow items, a clearer `/counter` and more. The rules added by AQ_CM are off by default.
+On top of Carpet and VasCM it adds technical commands, rules and loggers. The rules added by AQ_CM are off by default.
 
-**Documentation:** see the [wiki](https://github.com/judamar/Carpet-Aquarium-Addition/wiki), starting with the [rule list](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Carpet-Rules).
+## Documentation
+
+Everything is in the [wiki](https://github.com/judamar/Carpet-Aquarium-Addition/wiki). Good places to start:
+
+- [All rules](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Carpet-Rules)
+- [/stx](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Stx): storage tech helper (fill modes, encoder chests, item lists)
+- [Shadow items](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Shadow-Items)
+- [Litematica server support](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Litematica-Server-Support)
+- [/center](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Center), [/etrack](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Etrack), [/spawnlog](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Spawnlog), [/gateway](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Gateway), [/location](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Location)
+- [Vastech additions](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Vastech-Additions): Void's `/chunk`, `/player swapStack` and loggers such as `liquidPocket` and `population`
+
+Bugs and ideas: open a [pull request](https://github.com/judamar/Carpet-Aquarium-Addition/pulls) or ask in the server.
 
 ## Install
 
@@ -35,8 +46,8 @@ To get a server jar:
 
 ## Credits
 
-- gnembon, Xcom, Earthcomputer and the Carpet team, for Carpet Mod 1.12.
-- Void and the Vastech team (Glaeos and others) for Carpet Vastech Addition, which this fork is based on.
-- Kahzerx for `/gateway` and `/location` (from CarpetLastHope), angarn for the `springPlacer` logger idea, xiej2520 for the crafting table tile entity fix.
+- [gnembon](https://github.com/gnembon), [Xcom](https://github.com/X-com), [Earthcomputer](https://github.com/Earthcomputer) and the Carpet team, for [Carpet Mod 1.12](https://github.com/gnembon/carpetmod112).
+- [Void](https://github.com/Void-Skeleton) and the Vastech team ([Glaeos](https://github.com/Glaeos) and others) for [Carpet Vastech Addition](https://github.com/Void-Skeleton/Carpet-Vastech-Addition), which this fork is based on.
+- [Kahzerx](https://github.com/Kahzerx) for `/gateway` and `/location` (from [CarpetLastHope](https://github.com/Kahzerx/CarpetLastHope)), angarn for the `springPlacer` logger idea, [xiej2520](https://github.com/xiej2520) for the crafting table tile entity fix.
 
 Licensed under the [LGPL-3.0](LICENSE).
