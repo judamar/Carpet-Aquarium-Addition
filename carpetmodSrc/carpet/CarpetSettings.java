@@ -1410,6 +1410,9 @@ public class CarpetSettings {
     @Rule(desc = "Enables /etrack command to show live entity values (motion, speed, accel, health, pos) above entities. Needs carpet client. Selectors need op, UUIDs do not.", category = {AQUARIUM, COMMANDS})
     public static boolean commandEtrack = false; //AqCM
 
+    @Rule(desc = "Enables /spawnlog command to record where mobs spawn and why, in a volume or the whole server, to a txt file in the world folder", category = {AQUARIUM, COMMANDS})
+    public static boolean commandSpawnlog = false; //AqCM
+
     @Rule(desc = "Allow creative players to open a container even if the container is blocked. e.g. for shulker box", category = {AQUARIUM, CREATIVE, STORAGE})
     public static boolean creativeOpenContainerForcibly = false;
 

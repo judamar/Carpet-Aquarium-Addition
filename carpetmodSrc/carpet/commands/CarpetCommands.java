@@ -28,6 +28,7 @@ public class CarpetCommands {
         handler.registerCommand(new CommandEntityInfo());
         handler.registerCommand(new CommandEntityTask());
         handler.registerCommand(new CommandEtrack()); //AqCM
+        handler.registerCommand(new CommandSpawnlog()); //AqCM
         handler.registerCommand(new CommandFeel());
         handler.registerCommand(new CommandFill13());
         handler.registerCommand(new CommandFillBiome());
