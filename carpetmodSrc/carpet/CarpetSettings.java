@@ -1413,16 +1413,14 @@ public class CarpetSettings {
     @Rule(desc = "Enables /center command to calculate the center of the smallest circle enclosing 2 to 4 points (X1 Z1 X2 Z2 [X3 Z3] [X4 Z4]), rendered in carpet client.", category = {AQUARIUM, COMMANDS})
     public static boolean commandCenter = false;
 
-<<<<<<< origin/staging
     @Rule(desc = "Enables /etrack command to show live entity values (motion, speed, accel, health, pos) above entities. Needs carpet client. Selectors need op, UUIDs do not.", category = {AQUARIUM, COMMANDS})
     public static boolean commandEtrack = false; //AqCM
 
     @Rule(desc = "Enables /spawnlog command to record where mobs spawn and why, in a volume or the whole server, to a txt file in the world folder", category = {AQUARIUM, COMMANDS})
     public static boolean commandSpawnlog = false; //AqCM
-=======
+
     @Rule(desc = "Enables /location [player] to show where a player is and which waypoint zones (/waypoint add ... size) they are in. The player glows for 5 seconds and is told who located them.", category = {AQUARIUM, COMMANDS})
     public static boolean commandLocation = false; //AqCM
->>>>>>> origin/feat/location
 
     @Rule(desc = "Allow creative players to open a container even if the container is blocked. e.g. for shulker box", category = {AQUARIUM, CREATIVE, STORAGE})
     public static boolean creativeOpenContainerForcibly = false;
