@@ -194,7 +194,7 @@
              case START_FALL_FLYING:
  
 -                if (!this.field_147369_b.field_70122_E && this.field_147369_b.field_70181_x < 0.0D && !this.field_147369_b.func_184613_cA() && !this.field_147369_b.func_70090_H())
-+                if (!this.field_147369_b.field_70122_E && !this.field_147369_b.func_184613_cA() && !this.field_147369_b.func_70090_H())
++                if (!this.field_147369_b.field_70122_E && !this.field_147369_b.func_184613_cA() && (CarpetSettings.elytraInWater || !this.field_147369_b.func_70090_H())) //AqCM elytraInWater
                  {
 -                    ItemStack itemstack = this.field_147369_b.func_184582_a(EntityEquipmentSlot.CHEST);
 +                    // Remove the falling check as in 1.15 CARPET-XCOM
