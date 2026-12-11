@@ -13,7 +13,6 @@ import net.minecraft.server.MinecraftServer;
 
 import javax.annotation.Nullable;
 import java.util.*;
-import java.util.stream.Collectors;
 
 public class HopperCounter
 {
@@ -107,16 +106,24 @@ public class HopperCounter
                     String.format("c %s: %d, %d/h, %.1f min ",
                             name, total, total * (20 * 60 * 60) / ticks, ticks / (20.0 * 60.0))));
         }
-        List<ITextComponent> list = counter.entrySet().stream().map(e -> {
-            String itemName = e.getKey().getDisplayName();
-            long count = e.getValue();
-            return Messenger.s(null, String.format(" - %s: %d, %.1f/h",
-                    itemName,
-                    count,
-                    count * (20.0 * 60.0 * 60.0) / ticks));
-        }).collect(Collectors.toList());
-        list.add(0, Messenger.s(null, String.format("Counter: %s (%.1f min), total: %d (%.1f/h)",
-                name, ticks / (20.0 * 60.0), total, total * (20.0 * 60.0 * 60.0) / ticks)));
+        List<ITextComponent> list = new ArrayList<>();
+        long seconds = ticks / 20;
+        String time = seconds >= 3600
+                ? String.format("%dh %dm", seconds / 3600, seconds % 3600 / 60)
+                : String.format("%dm %ds", seconds / 60, seconds % 60);
+        String style = this == all ? "w" : String.valueOf(ItemWithMeta.DYE_STYLES.charAt(color.getMetadata()));
+        list.add(Messenger.m(null,
+                style + "b " + name,
+                "w  \u00b7 " + time + (realTime ? " (real time)" : "") + " \u00b7 ",
+                "l " + String.format("%.1f/h", total * (20.0 * 60.0 * 60.0) / ticks),
+                "g  \u00b7 " + total + " total ",
+                "n [reset]", "^g reset " + name, "!/counter " + name + " reset"));
+        counter.object2LongEntrySet().stream()
+                .sorted((a, b) -> Long.compare(b.getLongValue(), a.getLongValue()))
+                .forEach(e -> list.add(Messenger.m(null,
+                        "l  " + String.format("%.1f/h", e.getLongValue() * (20.0 * 60.0 * 60.0) / ticks),
+                        e.getKey().getStyle(server.getWorld(0)) + "   " + e.getKey().getDisplayName(),
+                        "g   " + e.getLongValue() + String.format(" (%.0f%%)", e.getLongValue() * 100.0 / total))));
         return list;
     }
 
