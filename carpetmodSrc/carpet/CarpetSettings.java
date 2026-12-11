@@ -1407,6 +1407,9 @@ public class CarpetSettings {
     @Rule(desc = "Wet sponge absorb lava", category = {AQUARIUM, FEATURE, EXPERIMENTAL})
     public static boolean wetSpongeAbsorbLava = false;
 
+    @Rule(desc = "Enables /gateway <X> <Z> to calculate where to build so an end gateway generates in the direction of X Z (ring 768 to 1280 blocks from the origin) and which chunks it covers.", category = {AQUARIUM, COMMANDS})
+    public static boolean commandGateway = false; //AqCM
+
     @Rule(desc = "Enables /center command to calculate the center of the smallest circle enclosing 2 to 4 points (X1 Z1 X2 Z2 [X3 Z3] [X4 Z4]), rendered in carpet client.", category = {AQUARIUM, COMMANDS})
     public static boolean commandCenter = false;
 
