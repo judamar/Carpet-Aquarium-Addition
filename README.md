@@ -48,6 +48,7 @@ To get a server jar:
 
 - [gnembon](https://github.com/gnembon), [Xcom](https://github.com/X-com), [Earthcomputer](https://github.com/Earthcomputer) and the Carpet team, for [Carpet Mod 1.12](https://github.com/gnembon/carpetmod112).
 - [Void](https://github.com/Void-Skeleton) and the Vastech team ([Glaeos](https://github.com/Glaeos) and others) for [Carpet Vastech Addition](https://github.com/Void-Skeleton/Carpet-Vastech-Addition), which this fork is based on.
+- [Dioswilson](https://github.com/Dioswilson) for [Bullet Carpet](https://github.com/Dioswilson/Bullet-carpet), where the rules in the BULLET category come from.
 - [Kahzerx](https://github.com/Kahzerx) for `/gateway` and `/location` (from [CarpetLastHope](https://github.com/Kahzerx/CarpetLastHope)), angarn for the `springPlacer` logger idea, [xiej2520](https://github.com/xiej2520) for the crafting table tile entity fix.
 
 Licensed under the [LGPL-3.0](LICENSE).
