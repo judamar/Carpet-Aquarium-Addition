@@ -1419,6 +1419,9 @@ public class CarpetSettings {
     @Rule(desc = "Enables /spawnlog command to record where mobs spawn and why, in a volume or the whole server, to a txt file in the world folder", category = {AQUARIUM, COMMANDS})
     public static boolean commandSpawnlog = false; //AqCM
 
+    @Rule(desc = "Enables /location [player] to show where a player is and which waypoint zones (/waypoint add ... size) they are in. The player glows for 5 seconds and is told who located them.", category = {AQUARIUM, COMMANDS})
+    public static boolean commandLocation = false; //AqCM
+
     @Rule(desc = "Allow creative players to open a container even if the container is blocked. e.g. for shulker box", category = {AQUARIUM, CREATIVE, STORAGE})
     public static boolean creativeOpenContainerForcibly = false;
 
