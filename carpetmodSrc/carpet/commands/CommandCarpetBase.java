@@ -15,7 +15,9 @@ public abstract class CommandCarpetBase extends CommandBase
 {
     @Override
     public boolean checkPermission(MinecraftServer server, ICommandSender sender) {
-        return true;
+        //AqCM level 0 means everyone: canUseCommand(0) would still reject non-ops
+        int level = getRequiredPermissionLevel();
+        return level == 0 || sender.canUseCommand(level, getName());
     }
 
     @Override
@@ -32,7 +34,7 @@ public abstract class CommandCarpetBase extends CommandBase
         }
         else
         {
-            for (ITextComponent t: texts) notifyCommandListener(sender, this, t.getUnformattedText());
+            for (ITextComponent t: texts) notifyCommandListener(sender, this, "%s", t.getUnformattedText()); //AqCM text may contain %
         }
     }
     public boolean command_enabled(String command_name, ICommandSender sender)

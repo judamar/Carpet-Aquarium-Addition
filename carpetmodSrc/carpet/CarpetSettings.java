@@ -228,6 +228,9 @@ public class CarpetSettings {
         return true;
     }
 
+    @Rule(desc = "Right clicking a bed sets your respawn point right away, even during the day", category = {AQUARIUM, SURVIVAL})
+    public static boolean bedSetsRespawn = false; //AqCM
+
     @Rule(desc = "The percentage of required sleeping players to skip the night", category = EXPERIMENTAL, options = {"0", "10", "50", "100"}, validator = "validateSleepingPercentage", extra = {
             "Use values from 0 to 100, 100 for default (all players needed)"
     })
@@ -1404,11 +1407,22 @@ public class CarpetSettings {
     @Rule(desc = "Wet sponge absorb lava", category = {AQUARIUM, FEATURE, EXPERIMENTAL})
     public static boolean wetSpongeAbsorbLava = false;
 
+    @Rule(desc = "Enables /gateway <X> <Z> to calculate where to build so an end gateway generates in the direction of X Z (ring 768 to 1280 blocks from the origin) and which chunks it covers.", category = {AQUARIUM, COMMANDS})
+    public static boolean commandGateway = false; //AqCM
+
     @Rule(desc = "Enables /center command to calculate the center of the smallest circle enclosing 2 to 4 points (X1 Z1 X2 Z2 [X3 Z3] [X4 Z4]), rendered in carpet client.", category = {AQUARIUM, COMMANDS})
     public static boolean commandCenter = false;
 
+<<<<<<< origin/staging
+    @Rule(desc = "Enables /etrack command to show live entity values (motion, speed, accel, health, pos) above entities. Needs carpet client. Selectors need op, UUIDs do not.", category = {AQUARIUM, COMMANDS})
+    public static boolean commandEtrack = false; //AqCM
+
+    @Rule(desc = "Enables /spawnlog command to record where mobs spawn and why, in a volume or the whole server, to a txt file in the world folder", category = {AQUARIUM, COMMANDS})
+    public static boolean commandSpawnlog = false; //AqCM
+=======
     @Rule(desc = "Enables /location [player] to show where a player is and which waypoint zones (/waypoint add ... size) they are in. The player glows for 5 seconds and is told who located them.", category = {AQUARIUM, COMMANDS})
     public static boolean commandLocation = false; //AqCM
+>>>>>>> origin/feat/location
 
     @Rule(desc = "Allow creative players to open a container even if the container is blocked. e.g. for shulker box", category = {AQUARIUM, CREATIVE, STORAGE})
     public static boolean creativeOpenContainerForcibly = false;

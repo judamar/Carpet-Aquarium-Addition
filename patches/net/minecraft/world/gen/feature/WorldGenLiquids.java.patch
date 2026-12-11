@@ -11,7 +11,7 @@
  import net.minecraft.block.Block;
  import net.minecraft.block.material.Material;
  import net.minecraft.block.state.IBlockState;
-@@ -17,19 +21,23 @@
+@@ -17,19 +21,19 @@
          this.field_150521_a = p_i45465_1_;
      }
  
@@ -19,10 +19,6 @@
 +    public boolean generate_vanilla(World worldIn, Random rand, BlockPos position)
      {
 -        if (p_180709_1_.func_180495_p(p_180709_3_.func_177984_a()).func_177230_c() != Blocks.field_150348_b)
-+        /*
-+        System.out.println(position);
-+        LiquidPocketHelper.getInstance().onLiquidPocketPlacement(position);
-+         */
 +        if (worldIn.func_180495_p(position.func_177984_a()).func_177230_c() != Blocks.field_150348_b)
          {
              return false;
@@ -39,7 +35,7 @@
  
              if (iblockstate.func_185904_a() != Material.field_151579_a && iblockstate.func_177230_c() != Blocks.field_150348_b)
              {
-@@ -39,44 +47,44 @@
+@@ -39,44 +43,44 @@
              {
                  int i = 0;
  
@@ -92,7 +88,7 @@
                  {
                      ++j;
                  }
-@@ -84,8 +92,8 @@
+@@ -84,8 +88,9 @@
                  if (i == 3 && j == 1)
                  {
                      IBlockState iblockstate1 = this.field_150521_a.func_176223_P();
@@ -100,6 +96,7 @@
 -                    p_180709_1_.func_189507_a(p_180709_3_, iblockstate1, p_180709_2_);
 +                    worldIn.func_180501_a(position, iblockstate1, 2);
 +                    worldIn.func_189507_a(position, iblockstate1, rand);
++                    LiquidPocketHelper.getInstance().onLiquidPocketPlacement(worldIn, position, this.field_150521_a); //AqCM
                  }
  
                  return true;

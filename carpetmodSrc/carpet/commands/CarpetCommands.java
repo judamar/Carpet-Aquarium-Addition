@@ -16,6 +16,7 @@ public class CarpetCommands {
         handler.registerCommand(new CommandBlockInfo());
         handler.registerCommand(new CommandCarpet());
         handler.registerCommand(new CommandCenter());
+        handler.registerCommand(new CommandGateway()); //AqCM
         handler.registerCommand(new CommandChunk());
         handler.registerCommand(new CommandCluster());
         handler.registerCommand(new CommandCluster_old());
@@ -28,6 +29,8 @@ public class CarpetCommands {
         handler.registerCommand(new CommandDistance());
         handler.registerCommand(new CommandEntityInfo());
         handler.registerCommand(new CommandEntityTask());
+        handler.registerCommand(new CommandEtrack()); //AqCM
+        handler.registerCommand(new CommandSpawnlog()); //AqCM
         handler.registerCommand(new CommandFeel());
         handler.registerCommand(new CommandFill13());
         handler.registerCommand(new CommandFillBiome());

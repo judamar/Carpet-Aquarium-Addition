@@ -8,6 +8,11 @@ import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 
 public class CommandWriteBlock extends CommandExtendedSetBlockBase {
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 2; //AqCM
+    }
+
 
     @Override
     public String getName() {

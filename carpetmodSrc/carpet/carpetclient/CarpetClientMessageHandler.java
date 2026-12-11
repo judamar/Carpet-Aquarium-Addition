@@ -27,6 +27,7 @@ public class CarpetClientMessageHandler {
     public static final int RANDOMTICK_DISPLAY = 7;
     public static final int CUSTOM_RECIPES = 8;
     public static final int CENTER_MARKERS = 9; //AqCM
+    public static final int ENTITY_LABELS = 10; //AqCM
 
     private static final int NET_VERSION = 1;
 
@@ -115,9 +116,29 @@ public class CarpetClientMessageHandler {
         CarpetClientServer.sender(data, sender);
     }
 
+    public static final int LIQUID_POCKETS = 11; //AqCM
+
+    public static void sendLiquidPockets(EntityPlayerMP sender, NBTTagCompound compound) { //AqCM
+        PacketBuffer data = new PacketBuffer(Unpooled.buffer());
+        data.writeInt(LIQUID_POCKETS);
+
+        data.writeCompoundTag(compound);
+
+        CarpetClientServer.sender(data, sender);
+    }
+
     public static void sendCenterMarkers(EntityPlayerMP sender, NBTTagCompound compound) { //AqCM
         PacketBuffer data = new PacketBuffer(Unpooled.buffer());
         data.writeInt(CENTER_MARKERS);
+
+        data.writeCompoundTag(compound);
+
+        CarpetClientServer.sender(data, sender);
+    }
+
+    public static void sendEntityLabels(EntityPlayerMP sender, NBTTagCompound compound) { //AqCM
+        PacketBuffer data = new PacketBuffer(Unpooled.buffer());
+        data.writeInt(ENTITY_LABELS);
 
         data.writeCompoundTag(compound);
 
