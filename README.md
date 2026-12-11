@@ -38,6 +38,5 @@ To get a server jar:
 - gnembon, Xcom, Earthcomputer and the Carpet team, for Carpet Mod 1.12.
 - Void and the Vastech team (Glaeos and others) for Carpet Vastech Addition, which this fork is based on.
 - Kahzerx for `/gateway` and `/location` (from CarpetLastHope), angarn for the `springPlacer` logger idea, xiej2520 for the crafting table tile entity fix.
-- Everyone in the [contributors list](https://github.com/judamar/Carpet-Aquarium-Addition/graphs/contributors).
 
 Licensed under the [LGPL-3.0](LICENSE).
