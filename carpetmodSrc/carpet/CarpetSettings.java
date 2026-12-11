@@ -543,7 +543,7 @@ public class CarpetSettings {
     @Rule(desc = "Sets the instant scheduling flag. The boolean used in world population that can be exploited turning true making all tile ticks update instantly.", category = CREATIVE, validator = "validateInstantScheduling")
     public static boolean instantScheduling = false;
     private static boolean validateInstantScheduling(boolean instantScheduling) {
-        if (CarpetServer.minecraft_server != null) {
+        if (CarpetServer.minecraft_server != null && CarpetServer.minecraft_server.worlds != null) {
             for (int dim = 0; dim < 3; dim++) {
                 WorldServer world = CarpetServer.minecraft_server.worlds[dim];
                 if (world != null) world.scheduledUpdatesAreImmediate = instantScheduling;
@@ -614,8 +614,9 @@ public class CarpetSettings {
     @Rule(desc = "Enables chunk debug on carpet client.", category = CREATIVE, validator = "validateChunkDebugTool")
     public static boolean chunkDebugTool = false;
     private static boolean validateChunkDebugTool(boolean value) {
-        if (!value)
+        if (!value) {
             CarpetClientChunkLogger.logger.disable();
+        }
         return true;
     }
 
