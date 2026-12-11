@@ -15,7 +15,7 @@ Everything is in the [wiki](https://github.com/judamar/Carpet-Aquarium-Addition/
 - [/center](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Center), [/etrack](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Etrack), [/spawnlog](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Spawnlog), [/gateway](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Gateway), [/location](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Location)
 - [Vastech additions](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Vastech-Additions): Void's `/chunk`, `/player swapStack` and loggers such as `liquidPocket` and `population`
 
-Changes are welcome as a [pull request](https://github.com/judamar/Carpet-Aquarium-Addition/pulls) against `staging`.
+Report bugs in the [issues](https://github.com/judamar/Carpet-Aquarium-Addition/issues). Changes are welcome as a [pull request](https://github.com/judamar/Carpet-Aquarium-Addition/pulls) against `staging`.
 
 ## Install
 
