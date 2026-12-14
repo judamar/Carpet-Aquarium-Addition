@@ -1438,6 +1438,9 @@ public class CarpetSettings {
     @Rule(desc = "Enables /getfullbox to create a shulker box fully with specified item.", category = {AQUARIUM, STORAGE, CREATIVE, COMMANDS})
     public static boolean commandGetFullBox = false;
 
+    @Rule(desc = "Enables /savestate to fill and sign the held book and quill with a savestate book", category = {AQUARIUM, SURVIVAL, COMMANDS}) //AqCM
+    public static boolean commandSavestate = false;
+
     @Rule(desc = "Enables /stx to fill containers in storage tech modes (full, prefill, single stack...), build comparator encoder chests and manage item lists.", category = {AQUARIUM, STORAGE, CREATIVE, COMMANDS})
     public static boolean commandStx = false;
 
