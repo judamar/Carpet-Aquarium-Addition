@@ -22,7 +22,7 @@ public class CommandSavestate extends CommandCarpetBase
     public String getName() { return "savestate"; }
 
     @Override
-    public String getUsage(ICommandSender sender) { return "/savestate <b1|b2>"; }
+    public String getUsage(ICommandSender sender) { return "/savestate <b1|b2> (creative: /savestate gives both)"; }
 
     @Override
     public void execute(MinecraftServer server, ICommandSender sender, String[] args) throws CommandException
@@ -30,10 +30,21 @@ public class CommandSavestate extends CommandCarpetBase
         if (!command_enabled("commandSavestate", sender)) return;
         if (!(sender instanceof EntityPlayerMP))
             throw new CommandException("Only players can use this command");
+        EntityPlayerMP player = (EntityPlayerMP) sender;
+        if (player.isCreative())
+        {
+            for (int book = 0; book < 2; book++)
+            {
+                ItemStack stack = signedBook(book, player.getName());
+                if (!player.inventory.addItemStackToInventory(stack))
+                    player.dropItem(stack, false); //AqCM full inventory
+            }
+            player.inventoryContainer.detectAndSendChanges();
+            notifyCommandListener(sender, this, "Gave savestate books b1 and b2");
+            return;
+        }
         if (args.length != 1 || !(args[0].equals("b1") || args[0].equals("b2")))
             throw new WrongUsageException(getUsage(sender));
-
-        EntityPlayerMP player = (EntityPlayerMP) sender;
         ItemStack held = player.getHeldItemMainhand();
         if (held.getItem() != Items.WRITABLE_BOOK)
             throw new CommandException("Hold a book and quill in your main hand");
