@@ -323,7 +323,7 @@
 -                p_176319_1_.func_175690_a(blockpos3, BlockPistonMoving.func_185588_a(list1.get(l), p_176319_3_, p_176319_4_, false));
 +
 +                // Movable Tile entity fix CARPET-2No2Name
-+                if(CarpetSettings.autocrafter && iblockstate2 instanceof BlockWorkbench){
++                if(CarpetSettings.autocrafter && iblockstate2.func_177230_c() instanceof BlockWorkbench){
 +                    TileEntity tilePiston = BlockPistonMoving.func_185588_a(list1.get(l), p_176319_3_, p_176319_4_, false);
 +                    ((TileEntityPiston)tilePiston).setCarriedTileEntity(list1_TileEntities.get(l));
 +                    p_176319_1_.func_175690_a(blockpos3, tilePiston);
