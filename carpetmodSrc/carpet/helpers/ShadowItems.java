@@ -119,13 +119,18 @@ public class ShadowItems {
         } finally { toUpdate.clear(); }
     }
 
+    /** Unopened loot container: reading any slot would generate its loot (and throws if it has no world yet). */
+    public static boolean hasPendingLoot(net.minecraft.tileentity.TileEntity te) {
+        return te instanceof net.minecraft.world.storage.loot.ILootContainer && ((net.minecraft.world.storage.loot.ILootContainer) te).getLootTable() != null;
+    }
+
     /** TileEntity.readFromNBT that re-tracks shadow stack slots (upstream loaders/*). */
     public static void readTileEntity(net.minecraft.tileentity.TileEntity te, NBTTagCompound nbt) {
         if (!CarpetSettings.shadowItemUpdateFix || !(te instanceof net.minecraft.inventory.IInventory)) { te.readFromNBT(nbt); return; }
         net.minecraft.inventory.IInventory inv = (net.minecraft.inventory.IInventory) te;
-        try { for (int i = 0; i < inv.getSizeInventory(); i++) inv.getStackInSlot(i).removeSlot(inv, i); } catch (Exception ignored) {}
+        if (!hasPendingLoot(te)) try { for (int i = 0; i < inv.getSizeInventory(); i++) inv.getStackInSlot(i).removeSlot(inv, i); } catch (Exception ignored) {}
         te.readFromNBT(nbt);
-        try { for (int i = 0; i < inv.getSizeInventory(); i++) inv.getStackInSlot(i).addSlot(inv, i); } catch (Exception ignored) {}
+        if (!hasPendingLoot(te)) try { for (int i = 0; i < inv.getSizeInventory(); i++) inv.getStackInSlot(i).addSlot(inv, i); } catch (Exception ignored) {}
     }
 
     /** Hoppers/droppers move shadow stacks by instance instead of by copy. */
