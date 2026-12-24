@@ -147,6 +147,15 @@ public class ShadowItems {
         return id != null && !stack.isEmpty() && registry.getIfPresent(id) == stack;
     }
 
+    /** Replaces the shadow stack in the slot with a separate copy; the other slots keep the shared one. Returns false if it is not a shadow stack. */
+    public static boolean unlink(net.minecraft.inventory.IInventory inv, int slot) {
+        ItemStack stack = inv.getStackInSlot(slot);
+        if (!isShadow(stack)) return false;
+        stack.removeSlot(inv, slot);
+        inv.setInventorySlotContents(slot, stack.copy()); // copy() does not carry the shadow id
+        return true;
+    }
+
     public static boolean sameShadowId(ItemStack a, ItemStack b) {
         return a.getShadowId() != null && a.getShadowId().equals(b.getShadowId());
     }

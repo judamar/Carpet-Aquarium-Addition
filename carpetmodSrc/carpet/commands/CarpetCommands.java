@@ -60,6 +60,7 @@ public class CarpetCommands {
         handler.registerCommand(new CommandScoreboardPublic());
         handler.registerCommand(new CommandScoreboardStats());//Bullet
         handler.registerCommand(new CommandSetBlock13());
+        handler.registerCommand(new CommandShadowItem()); //AqCM
         handler.registerCommand(new CommandSpawn());
         handler.registerCommand(new CommandStructure());
         handler.registerCommand(new CommandSubscribe());

@@ -1236,6 +1236,12 @@ public class CarpetSettings {
 
     @Rule(desc = "Changing a shadow item updates every inventory that holds it in the same tick", category = {SHADOW})
     public static boolean shadowItemUpdateFix = false;
+
+    @Rule(desc = "Enables /shadowitem unlink to turn the shadow item in your main hand into a normal, separate item stack", category = {SHADOW, COMMANDS}, extra = {
+            "The other slots keep their full stack, so this duplicates the items, like reloading a shadow item in vanilla"
+    })
+    public static boolean commandShadowItem = false; //AqCM
+
     private static boolean validateShadowItemIdSize(int value) {
         try {
             ShadowItems.setIdLength(value);
