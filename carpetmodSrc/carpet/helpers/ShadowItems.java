@@ -114,9 +114,35 @@ public class ShadowItems {
         if (toUpdate.isEmpty()) return;
         try {
             for (net.minecraft.inventory.IInventory inv : new java.util.ArrayList<>(toUpdate)) {
-                try { inv.markDirty(); } catch (Throwable t) { CarpetSettings.LOG.error("Failed to update shadow inventory", t); }
+                if (isUnloaded(inv)) continue; // markDirty would load its chunk; trackLoaded updates it when it comes back
+                try { wholeChest(inv).markDirty(); } catch (Throwable t) { CarpetSettings.LOG.error("Failed to update shadow inventory", t); }
             }
         } finally { toUpdate.clear(); }
+    }
+
+    private static boolean isUnloaded(net.minecraft.inventory.IInventory inv) {
+        if (!(inv instanceof net.minecraft.tileentity.TileEntity)) return false;
+        net.minecraft.tileentity.TileEntity te = (net.minecraft.tileentity.TileEntity) inv;
+        return te.getWorld() != null && !te.getWorld().isBlockLoaded(te.getPos());
+    }
+
+    /** Both halves of a double chest, as the comparator can be beside the half without the item. */
+    private static net.minecraft.inventory.IInventory wholeChest(net.minecraft.inventory.IInventory inv) {
+        if (!(inv instanceof net.minecraft.tileentity.TileEntityChest)) return inv;
+        net.minecraft.tileentity.TileEntityChest te = (net.minecraft.tileentity.TileEntityChest) inv;
+        if (te.getWorld() == null || !(te.getBlockType() instanceof net.minecraft.block.BlockChest)) return inv;
+        net.minecraft.inventory.IInventory whole = ((net.minecraft.block.BlockChest) te.getBlockType()).getContainer(te.getWorld(), te.getPos(), true);
+        return whole == null ? inv : whole;
+    }
+
+    /** Tracks the shadow stacks of a container that was just loaded, and updates it once: they may have changed while it was unloaded. */
+    public static void trackLoaded(net.minecraft.inventory.IInventory inv) {
+        for (int i = 0; i < inv.getSizeInventory(); i++) {
+            ItemStack stack = inv.getStackInSlot(i);
+            if (stack.isEmpty() || stack.getShadowId() == null) continue;
+            stack.addSlot(inv, i);
+            toUpdate.add(inv);
+        }
     }
 
     /** Unopened loot container: reading any slot would generate its loot (and throws if it has no world yet). */
