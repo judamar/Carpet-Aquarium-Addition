@@ -10,9 +10,9 @@ Everything is in the [wiki](https://github.com/judamar/Carpet-Aquarium-Addition/
 
 - [All rules](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Carpet-Rules)
 - [/stx](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Stx): storage tech helper (fill modes, encoder chests, item lists)
-- [Shadow items](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Shadow-Items)
+- [Shadow items](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Shadow-Items): the `SHADOW` rules and `/shadowitem unlink`
 - [Litematica server support](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Litematica-Server-Support)
-- [/center](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Center), [/etrack](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Etrack), [/spawnlog](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Spawnlog), [/gateway](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Gateway), [/location](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Location)
+- [/center](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Center), [/etrack](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Etrack), [/spawnlog](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Spawnlog), [/gateway](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Gateway), [/location](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Location), [/savestate](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Command-Savestate)
 - [Vastech additions](https://github.com/judamar/Carpet-Aquarium-Addition/wiki/Vastech-Additions): Void's `/chunk`, `/player swapStack` and loggers such as `liquidPocket` and `population`
 
 Report bugs in the [issues](https://github.com/judamar/Carpet-Aquarium-Addition/issues). Changes are welcome as a [pull request](https://github.com/judamar/Carpet-Aquarium-Addition/pulls) against `staging`.
