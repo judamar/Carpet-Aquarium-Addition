@@ -96,6 +96,12 @@ public class ContainerAutoCraftingTable extends ContainerWorkbench {
         }
 
         @Override
+        public ItemStack getStack() {
+            // AqCM - a hotbar swap keeps this stack and then onSwapCraft splits the output
+            return super.getStack().copy();
+        }
+
+        @Override
         public boolean isItemValid(ItemStack stack) {
             return false;
         }
