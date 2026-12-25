@@ -24,6 +24,7 @@ import net.minecraft.network.play.server.SPacketCustomPayload;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
+import net.minecraft.world.storage.loot.ILootContainer;
 
 /**
  * Server side of the ItemTracker client mod. C->S: the ItemStack to track (empty = off).
@@ -79,6 +80,7 @@ public class ItemTrackerServer implements PluginChannelHandler {
     }
 
     private static boolean holds(ItemStack want, IInventory inv) {
+        if (inv instanceof ILootContainer && ((ILootContainer) inv).getLootTable() != null) return false; //AqCM: reading a slot would generate the loot
         for (int i = 0; i < inv.getSizeInventory(); i++) if (matches(want, inv.getStackInSlot(i))) return true;
         return false;
     }
