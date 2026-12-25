@@ -1,0 +1,13 @@
+--- ../src-base/minecraft/net/minecraft/inventory/InventoryLargeChest.java
++++ ../src-work/minecraft/net/minecraft/inventory/InventoryLargeChest.java
+@@ -52,6 +52,10 @@
+         return this.field_70477_b.func_191420_l() && this.field_70478_c.func_191420_l();
+     }
+ 
++    //AqCM - the chest that really holds the slot, and its slot number there
++    public IInventory getHalf(int slot) { return slot < this.field_70477_b.func_70302_i_() ? this.field_70477_b : this.field_70478_c; }
++    public int getHalfSlot(int slot) { return slot < this.field_70477_b.func_70302_i_() ? slot : slot - this.field_70477_b.func_70302_i_(); }
++
+     public boolean func_90010_a(IInventory p_90010_1_)
+     {
+         return this.field_70477_b == p_90010_1_ || this.field_70478_c == p_90010_1_;

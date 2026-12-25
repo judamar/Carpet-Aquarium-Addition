@@ -146,15 +146,32 @@
          this.func_77973_b().func_77622_d(this, p_77980_1_, p_77980_2_);
      }
  
-@@ -866,8 +887,19 @@
+@@ -866,8 +887,36 @@
          return this.field_190928_g ? 0 : this.field_77994_a;
      }
  
-+    //AqCM - slots holding this shadow stack, for shadowItemUpdateFix
-+    private final java.util.Map<net.minecraft.inventory.IInventory, java.util.Set<Integer>> shadowSlots = new java.util.IdentityHashMap<>();
-+    public void addSlot(net.minecraft.inventory.IInventory inv, int slot) { if (this.shadowId != null && !this.func_190926_b()) shadowSlots.computeIfAbsent(inv, k -> new java.util.HashSet<>()).add(slot); }
++    //AqCM - slots holding this shadow stack, for shadowItemUpdateFix. weakKeys compares by identity and does not keep unloaded containers alive
++    private java.util.Map<net.minecraft.inventory.IInventory, java.util.Set<Integer>> shadowSlots = java.util.Collections.emptyMap();
++    public void addSlot(net.minecraft.inventory.IInventory inv, int slot)
++    {
++        if (this.shadowId == null || this.func_190926_b()) return;
++        if (inv instanceof net.minecraft.inventory.InventoryLargeChest) // only exists while the GUI is open: track the chest block
++        {
++            net.minecraft.inventory.InventoryLargeChest chest = (net.minecraft.inventory.InventoryLargeChest) inv;
++            this.addSlot(chest.getHalf(slot), chest.getHalfSlot(slot));
++            return;
++        }
++        if (shadowSlots.isEmpty()) shadowSlots = new com.google.common.collect.MapMaker().concurrencyLevel(1).weakKeys().makeMap();
++        shadowSlots.computeIfAbsent(inv, k -> new java.util.HashSet<>()).add(slot);
++    }
 +    public void removeSlot(net.minecraft.inventory.IInventory inv, int slot)
 +    {
++        if (inv instanceof net.minecraft.inventory.InventoryLargeChest)
++        {
++            net.minecraft.inventory.InventoryLargeChest chest = (net.minecraft.inventory.InventoryLargeChest) inv;
++            this.removeSlot(chest.getHalf(slot), chest.getHalfSlot(slot));
++            return;
++        }
 +        java.util.Set<Integer> s = shadowSlots.get(inv);
 +        if (s != null) { s.remove(slot); if (s.isEmpty()) shadowSlots.remove(inv); }
 +    }
@@ -166,7 +183,7 @@
          this.field_77994_a = p_190920_1_;
          this.func_190923_F();
      }
-@@ -881,4 +913,10 @@
+@@ -881,4 +930,10 @@
      {
          this.func_190917_f(-p_190918_1_);
      }
