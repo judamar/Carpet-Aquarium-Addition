@@ -23,7 +23,7 @@
              {
                  tileentity.func_190201_b(p_190200_0_);
                  tileentity.func_145839_a(p_190200_1_);
-+                if (carpet.CarpetSettings.shadowItemUpdateFix && tileentity instanceof net.minecraft.inventory.IInventory) //AqCM
++                if (carpet.CarpetSettings.shadowItemUpdateFix && tileentity instanceof net.minecraft.inventory.IInventory && !carpet.helpers.ShadowItems.hasPendingLoot(tileentity)) //AqCM
 +                {
 +                    net.minecraft.inventory.IInventory inv = (net.minecraft.inventory.IInventory)tileentity;
 +                    for (int slot = 0; slot < inv.func_70302_i_(); slot++) inv.func_70301_a(slot).addSlot(inv, slot);
