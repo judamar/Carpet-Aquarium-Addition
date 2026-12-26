@@ -49,6 +49,15 @@
          nethandlerplayserver.func_147359_a(new SPacketJoinGame(p_72355_2_.func_145782_y(), p_72355_2_.field_71134_c.func_73081_b(), worldinfo.func_76093_s(), worldserver.field_73011_w.func_186058_p().func_186068_a(), worldserver.func_175659_aa(), this.func_72352_l(), worldinfo.func_76067_t(), worldserver.func_82736_K().func_82766_b("reducedDebugInfo")));
          nethandlerplayserver.func_147359_a(new SPacketCustomPayload("MC|Brand", (new PacketBuffer(Unpooled.buffer())).func_180714_a(this.func_72365_p().getServerModName())));
          nethandlerplayserver.func_147359_a(new SPacketServerDifficulty(worldinfo.func_176130_y(), worldinfo.func_176123_z()));
+@@ -168,7 +173,7 @@
+             NBTTagCompound nbttagcompound1 = nbttagcompound.func_74775_l("RootVehicle");
+             Entity entity1 = AnvilChunkLoader.func_186051_a(nbttagcompound1.func_74775_l("Entity"), worldserver, true);
+ 
+-            if (entity1 != null)
++            if (entity1 != null && !(p_72355_2_ instanceof EntityPlayerMPFake && p_72355_2_.func_70068_e(entity1) > 16.0D)) //AqCM a bot spawned away from its old vehicle leaves it there, mounted it would not tick
+             {
+                 UUID uuid = nbttagcompound1.func_186857_a("Attach");
+ 
 @@ -202,6 +207,8 @@
          }
  
