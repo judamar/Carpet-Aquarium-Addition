@@ -645,7 +645,8 @@ public class CarpetSettings {
 
     @Rule(desc = "Players can flip and rotate blocks when holding cactus", category = {CREATIVE, SURVIVAL}, extra = {
             "Doesn't cause block updates when rotated/flipped",
-            "Applies to pistons, observers, droppers, repeaters, stairs, glazed terracotta etc..."
+            "Applies to pistons, observers, droppers, repeaters, stairs, glazed terracotta etc...",
+            "Rails can be rotated too, and sloped rails become flat"
     })
     @CreativeDefault
     @SurvivalDefault
